@@ -1,0 +1,50 @@
+{
+  "scenario_id": "scenario_2_midnight_loitering",
+  "name": "Midnight Security Intrusion",
+  "description": "A person is detected near Main Gate at 00:01 while the drone is in DOCKED_WATCH at 92% battery.",
+  "frames": [
+    {
+      "frame_index": 0,
+      "sim_timestamp": "00:00:58",
+      "zone": "Main Gate",
+      "telemetry": {
+        "latitude": 18.52010,
+        "longitude": 73.85640,
+        "altitude_m": 0.0,
+        "gimbal_yaw": 180.0,
+        "battery_pct": 92,
+        "dock_state": "DOCKED_WATCH",
+        "zone": "Main Gate"
+      },
+      "frame_description": "Simulated observation: Main Gate perimeter is clear under night lighting.",
+      "simulated_objects": [],
+      "motion_score": 0.01
+    },
+    {
+      "frame_index": 1,
+      "sim_timestamp": "00:01:00",
+      "zone": "Main Gate",
+      "telemetry": {
+        "latitude": 18.52010,
+        "longitude": 73.85640,
+        "altitude_m": 0.0,
+        "gimbal_yaw": 180.0,
+        "battery_pct": 92,
+        "dock_state": "DOCKED_WATCH",
+        "zone": "Main Gate"
+      },
+      "frame_description": "Simulated observation: A person is loitering near the Main Gate at 00:01.",
+      "simulated_objects": [
+        {
+          "category": "person",
+          "canonical_description": "person wearing dark jacket near Main Gate",
+          "color": "dark",
+          "object_type": "person",
+          "confidence": 0.91,
+          "identity_source": "simulated"
+        }
+      ],
+      "motion_score": 0.65
+    }
+  ]
+}

@@ -1,0 +1,76 @@
+{
+  "scenario_id": "scenario_1_repeat_vehicle",
+  "name": "Repeat Vehicle Tracking",
+  "description": "A blue Ford F150 appears at the Garage at 09:15 and returns at 14:30.",
+  "frames": [
+    {
+      "frame_index": 0,
+      "sim_timestamp": "09:15:00",
+      "zone": "Garage",
+      "telemetry": {
+        "latitude": 18.52041,
+        "longitude": 73.85672,
+        "altitude_m": 18.0,
+        "gimbal_yaw": 90.0,
+        "battery_pct": 88,
+        "dock_state": "AIRBORNE_PATROL",
+        "zone": "Garage"
+      },
+      "frame_description": "Simulated observation: A blue Ford F150 pickup truck pulls into the Garage bay.",
+      "simulated_objects": [
+        {
+          "category": "vehicle",
+          "canonical_description": "blue Ford F150 pickup truck",
+          "color": "blue",
+          "object_type": "Ford F150",
+          "confidence": 0.95,
+          "identity_source": "simulated"
+        }
+      ],
+      "motion_score": 0.48
+    },
+    {
+      "frame_index": 1,
+      "sim_timestamp": "09:15:02",
+      "zone": "Garage",
+      "telemetry": {
+        "latitude": 18.52041,
+        "longitude": 73.85672,
+        "altitude_m": 18.0,
+        "gimbal_yaw": 90.0,
+        "battery_pct": 88,
+        "dock_state": "AIRBORNE_PATROL",
+        "zone": "Garage"
+      },
+      "frame_description": "Static Garage frame with minimal pixel change.",
+      "simulated_objects": [],
+      "motion_score": 0.01
+    },
+    {
+      "frame_index": 2,
+      "sim_timestamp": "14:30:00",
+      "zone": "Garage",
+      "telemetry": {
+        "latitude": 18.52042,
+        "longitude": 73.85671,
+        "altitude_m": 18.5,
+        "gimbal_yaw": 92.0,
+        "battery_pct": 74,
+        "dock_state": "AIRBORNE_PATROL",
+        "zone": "Garage"
+      },
+      "frame_description": "Simulated observation: The same blue Ford F150 pickup truck returns to the Garage.",
+      "simulated_objects": [
+        {
+          "category": "vehicle",
+          "canonical_description": "blue Ford F150 pickup truck",
+          "color": "blue",
+          "object_type": "Ford F150",
+          "confidence": 0.94,
+          "identity_source": "simulated"
+        }
+      ],
+      "motion_score": 0.52
+    }
+  ]
+}

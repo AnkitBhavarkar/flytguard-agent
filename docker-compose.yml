@@ -1,0 +1,22 @@
+services:
+  flytguard:
+    image: flytguard-ai:local
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: flytguard-ai
+    ports:
+      - "${HOST_PORT:-8000}:8000"
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      FLYTGUARD_VISION_MOCK: ${FLYTGUARD_VISION_MOCK:-true}
+      FLYTGUARD_EMBEDDING_MOCK: ${FLYTGUARD_EMBEDDING_MOCK:-true}
+      FLYTGUARD_QA_MOCK: ${FLYTGUARD_QA_MOCK:-true}
+    volumes:
+      - flytguard_data:/app/data
+    restart: unless-stopped
+
+volumes:
+  flytguard_data:

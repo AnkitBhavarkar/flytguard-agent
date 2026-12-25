@@ -1,0 +1,29 @@
+# Virtual environments
+.venv/
+venv/
+ENV/
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Python bytecode & caches
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Temporary & OS files
+*.tmp
+*.temp
+*.bak
+*.swp
+*.swo
+*.log
+tmp/
+temp/
+.DS_Store
+Thumbs.db

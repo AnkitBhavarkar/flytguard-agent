@@ -1,0 +1,58 @@
+{
+  "scenario_id": "scenario_3_baseline_anomaly",
+  "name": "Patrol Baseline Anomaly",
+  "description": "An unexpected vehicle or person appears in Generator Yard at 11:15, violating the expected activity baseline.",
+  "frames": [
+    {
+      "frame_index": 0,
+      "sim_timestamp": "11:14:58",
+      "zone": "Generator Yard",
+      "telemetry": {
+        "latitude": 18.52085,
+        "longitude": 73.85710,
+        "altitude_m": 22.0,
+        "gimbal_yaw": 270.0,
+        "battery_pct": 66,
+        "dock_state": "AIRBORNE_PATROL",
+        "zone": "Generator Yard"
+      },
+      "frame_description": "Simulated observation: Generator Yard is empty and matches daytime baseline.",
+      "simulated_objects": [],
+      "motion_score": 0.01
+    },
+    {
+      "frame_index": 1,
+      "sim_timestamp": "11:15:00",
+      "zone": "Generator Yard",
+      "telemetry": {
+        "latitude": 18.52085,
+        "longitude": 73.85710,
+        "altitude_m": 22.0,
+        "gimbal_yaw": 270.0,
+        "battery_pct": 65,
+        "dock_state": "AIRBORNE_PATROL",
+        "zone": "Generator Yard"
+      },
+      "frame_description": "Simulated observation: Unexpected white utility vehicle and person spotted in Generator Yard at 11:15.",
+      "simulated_objects": [
+        {
+          "category": "vehicle",
+          "canonical_description": "white utility van in Generator Yard",
+          "color": "white",
+          "object_type": "utility van",
+          "confidence": 0.89,
+          "identity_source": "simulated"
+        },
+        {
+          "category": "person",
+          "canonical_description": "person standing beside utility van in Generator Yard",
+          "color": null,
+          "object_type": "person",
+          "confidence": 0.87,
+          "identity_source": "simulated"
+        }
+      ],
+      "motion_score": 0.58
+    }
+  ]
+}

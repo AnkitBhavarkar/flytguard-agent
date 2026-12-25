@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FlytGuard AI — Drone Security Analyst</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-dot" aria-hidden="true"></span>
+      <div>
+        <h1>FlytGuard AI — Drone Security Analyst</h1>
+        <p class="subtitle">Unified Mission Control Cockpit · Advisory Security Operations</p>
+      </div>
+    </div>
+    <div class="topbar-actions">
+      <span id="health-pill" class="pill pill-muted">Checking API...</span>
+      <button id="refresh-all-btn" class="btn btn-secondary" type="button">Refresh</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <div id="global-banner" class="banner hidden" role="status" aria-live="polite"></div>
+
+    <!-- A. Overview -->
+    <section aria-labelledby="overview-heading" class="section">
+      <h2 id="overview-heading">Mission Overview</h2>
+      <div class="metrics-grid">
+        <div class="metric-card">
+          <span class="metric-label">Total Processed Frames</span>
+          <strong id="metric-frames" class="metric-value">0</strong>
+        </div>
+        <div class="metric-card">
+          <span class="metric-label">Registered Entities</span>
+          <strong id="metric-entities" class="metric-value">0</strong>
+        </div>
+        <div class="metric-card">
+          <span class="metric-label">Open Alerts</span>
+          <strong id="metric-open-alerts" class="metric-value">0</strong>
+        </div>
+        <div class="metric-card metric-critical">
+          <span class="metric-label">Critical Alerts</span>
+          <strong id="metric-critical-alerts" class="metric-value">0</strong>
+        </div>
+        <div class="metric-card">
+          <span class="metric-label">Processed Scenarios</span>
+          <strong id="metric-scenarios" class="metric-value">0</strong>
+        </div>
+      </div>
+    </section>
+
+    <!-- B. Drone Telemetry HUD & C. Scenario Processing -->
+    <div class="two-col">
+      <section aria-labelledby="telemetry-heading" class="card section">
+        <div class="card-header">
+          <h2 id="telemetry-heading">Drone Telemetry HUD</h2>
+          <span class="pill pill-info">Simulated / Historical</span>
+        </div>
+        <div id="telemetry-body" class="telemetry-body">
+          <p class="empty-state">No telemetry recorded yet. Process a scenario to view simulated telemetry.</p>
+        </div>
+      </section>
+
+      <section aria-labelledby="scenarios-heading" class="card section">
+        <div class="card-header">
+          <h2 id="scenarios-heading">Scenario Processing</h2>
+          <span class="pill pill-muted">Deterministic Scenarios</span>
+        </div>
+        <div id="scenarios-list" class="scenarios-list">
+          <p class="empty-state">Loading scenarios...</p>
+        </div>
+      </section>
+    </div>
+
+    <!-- Scenario Summaries & AI Security Analyst Q&A -->
+    <div class="two-col">
+      <section aria-labelledby="summaries-heading" class="card section">
+        <div class="card-header">
+          <h2 id="summaries-heading">Scenario Summaries</h2>
+          <span class="pill pill-muted">Record-Derived</span>
+        </div>
+        <div id="scenario-summaries-list" class="scenarios-list">
+          <p class="empty-state">Process a scenario to generate its one-sentence security summary.</p>
+        </div>
+      </section>
+
+      <section aria-labelledby="qa-heading" class="card section">
+        <div class="card-header">
+          <h2 id="qa-heading">AI Security Analyst Q&amp;A</h2>
+          <span id="qa-source-pill" class="pill pill-info">Grounded Retrieval</span>
+        </div>
+        <form id="qa-form" class="qa-form">
+          <div class="form-row">
+            <select id="qa-scenario-select" aria-label="Scope question to scenario">
+              <option value="">All Processed Scenarios</option>
+            </select>
+            <input id="qa-question-input" type="text" placeholder="Ask about vehicles, alerts, timestamps, or battery..." required />
+            <button id="qa-ask-btn" class="btn btn-primary" type="submit">Ask</button>
+          </div>
+        </form>
+        <div class="qa-suggestions" aria-label="Suggested questions">
+          <button class="btn btn-secondary qa-chip" type="button" data-q="Was the blue Ford F150 seen more than once?">Repeat vehicle?</button>
+          <button class="btn btn-secondary qa-chip" type="button" data-q="Why was the midnight alert triggered at Main Gate?">Midnight alert?</button>
+          <button class="btn btn-secondary qa-chip" type="button" data-q="What is the drone battery status and recommendation?">Battery &amp; safety?</button>
+        </div>
+        <div id="qa-answer-box" class="qa-answer-box">
+          <p class="empty-state">Ask a question to inspect grounded patrol evidence.</p>
+        </div>
+      </section>
+    </div>
+
+    <!-- F. Security Alerts -->
+    <section aria-labelledby="alerts-heading" class="card section">
+      <div class="card-header">
+        <h2 id="alerts-heading">Security Alerts</h2>
+        <div class="filters-inline">
+          <select id="filter-alert-severity" aria-label="Filter alerts by severity">
+            <option value="">All Severities</option>
+            <option value="CRITICAL">CRITICAL</option>
+            <option value="HIGH">HIGH</option>
+            <option value="MEDIUM">MEDIUM</option>
+            <option value="LOW">LOW</option>
+            <option value="INFO">INFO</option>
+          </select>
+          <select id="filter-alert-status" aria-label="Filter alerts by status">
+            <option value="">All Statuses</option>
+            <option value="OPEN">OPEN</option>
+            <option value="ACKNOWLEDGED">ACKNOWLEDGED</option>
+            <option value="RESOLVED">RESOLVED</option>
+          </select>
+        </div>
+      </div>
+      <div id="alerts-list" class="alerts-list">
+        <p class="empty-state">No security alerts recorded.</p>
+      </div>
+    </section>
+
+    <!-- D. Frame Viewer & G. Search and Filtering -->
+    <section aria-labelledby="frames-heading" class="card section">
+      <div class="card-header">
+        <h2 id="frames-heading">Indexed Frame Viewer</h2>
+      </div>
+      <form id="frame-filter-form" class="filter-bar">
+        <select id="filter-frame-category" aria-label="Filter frames by category">
+          <option value="">All Categories</option>
+          <option value="person">person</option>
+          <option value="vehicle">vehicle</option>
+          <option value="animal">animal</option>
+          <option value="drone">drone</option>
+          <option value="object">object</option>
+          <option value="unknown">unknown</option>
+        </select>
+        <input id="filter-frame-zone" type="text" placeholder="Zone (e.g. Main Gate)" aria-label="Filter frames by zone" />
+        <input id="filter-frame-entity" type="text" placeholder="Entity ID" aria-label="Filter frames by entity ID" />
+        <input id="filter-frame-start" type="text" placeholder="Start HH:MM:SS" aria-label="Start timestamp" />
+        <input id="filter-frame-end" type="text" placeholder="End HH:MM:SS" aria-label="End timestamp" />
+        <select id="filter-frame-provenance" aria-label="Filter frames by provenance">
+          <option value="">All Provenance</option>
+          <option value="visual_ai">visual_ai</option>
+          <option value="mock_vision">mock_vision</option>
+          <option value="simulated">simulated</option>
+          <option value="motion_skipped">motion_skipped</option>
+          <option value="pending_vision">pending_vision</option>
+          <option value="vision_failed">vision_failed</option>
+        </select>
+        <button class="btn btn-primary" type="submit">Apply Filters</button>
+        <button id="reset-frame-filters" class="btn btn-secondary" type="button">Reset</button>
+      </form>
+      <div id="frames-grid" class="frames-grid">
+        <p class="empty-state">No frames indexed yet.</p>
+      </div>
+    </section>
+
+    <!-- E. Entity Registry & H. Patrol Baselines -->
+    <div class="two-col">
+      <section aria-labelledby="entities-heading" class="card section">
+        <div class="card-header">
+          <h2 id="entities-heading">Entity Registry</h2>
+          <span class="pill pill-muted">Cross-Frame Memory</span>
+        </div>
+        <div id="entities-list" class="entities-list">
+          <p class="empty-state">No entities registered yet.</p>
+        </div>
+      </section>
+
+      <section aria-labelledby="baselines-heading" class="card section">
+        <div class="card-header">
+          <h2 id="baselines-heading">Patrol Baselines</h2>
+          <span class="pill pill-muted">Rule C Policy</span>
+        </div>
+        <p class="helper-text">
+          Baselines define allowed object categories per zone and hour window (0–23).
+          If a zone has no baseline, Rule C will not invent anomalies.
+        </p>
+        <form id="baseline-form" class="baseline-form">
+          <div class="form-row">
+            <div class="form-field">
+              <label for="bl-zone">Zone (e.g., Generator Yard)</label>
+              <select id="bl-zone" required>
+                <option value="Generator Yard">Generator Yard</option>
+                <option value="Main Gate">Main Gate</option>
+                <option value="Garage">Garage</option>
+                <option value="Perimeter">Perimeter</option>
+              </select>
+            </div>
+            <div class="form-field">
+              <label for="bl-day">Day of Week</label>
+              <select id="bl-day" required>
+                <option value="ALL" selected>ALL</option>
+                <option value="MON">MON</option>
+                <option value="TUE">TUE</option>
+                <option value="WED">WED</option>
+                <option value="THU">THU</option>
+                <option value="FRI">FRI</option>
+                <option value="SAT">SAT</option>
+                <option value="SUN">SUN</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-field">
+              <label for="bl-hour-start">Start Hour (0–23)</label>
+              <input id="bl-hour-start" type="number" min="0" max="23" value="0" placeholder="0" required />
+            </div>
+            <div class="form-field">
+              <label for="bl-hour-end">End Hour (0–23)</label>
+              <input id="bl-hour-end" type="number" min="0" max="23" value="23" placeholder="23" required />
+            </div>
+            <div class="form-field">
+              <label for="bl-dwell">Max Dwell (seconds)</label>
+              <input id="bl-dwell" type="number" min="0" value="0" placeholder="0" required />
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-field">
+              <label for="bl-allowed">Allowed Categories (comma-separated, empty = none)</label>
+              <input id="bl-allowed" type="text" placeholder="e.g. person, vehicle (leave blank for none)" />
+            </div>
+          </div>
+          <div class="form-row baseline-actions">
+            <div class="form-field">
+              <label for="bl-notes">Baseline Notes</label>
+              <input id="bl-notes" type="text" placeholder="e.g. Restricted utility yard; zero activity expected" />
+            </div>
+            <button class="btn btn-primary" type="submit">Save Baseline</button>
+          </div>
+        </form>
+        <div id="baselines-list" class="baselines-list">
+          <p class="empty-state">No patrol baselines configured.</p>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Evidence Modal -->
+  <div id="evidence-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="evidence-modal-title">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 id="evidence-modal-title">Alert Evidence</h3>
+        <button id="close-evidence-btn" class="btn btn-secondary" type="button">Close</button>
+      </div>
+      <div id="evidence-modal-body" class="modal-body"></div>
+    </div>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
