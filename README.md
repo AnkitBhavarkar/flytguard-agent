@@ -1,4 +1,8 @@
 # FlytGuard AI
+## Live Demo
+- **Dashboard:** https://flytguard-ai.wittybay-710ddffc.eastus.azurecontainerapps.io/
+- **API Docs (Swagger):** https://flytguard-ai.wittybay-710ddffc.eastus.azurecontainerapps.io/docs
+- **Health Check:** https://flytguard-ai.wittybay-710ddffc.eastus.azurecontainerapps.io/api/health
 
 Agentic AI Drone Security Analyst — Unified Drone Cockpit Monolith.
 
