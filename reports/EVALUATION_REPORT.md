@@ -1,12 +1,12 @@
 # FlytGuard AI — Evaluation Report
 
-**Evaluation Script:** `scripts/evaluate.py`  
-**Evaluation Mode:** `deterministic_simulated_and_mock_embeddings` (no live Azure OpenAI API calls were executed)  
+**Evaluation Scripts:** `scripts/evaluate.py` (deterministic benchmark) and `scripts/test_azure_live.py` (live Azure API verification)
 
 ---
 
-## 1. Benchmark Dataset
+## 1. Benchmark Dataset (Deterministic / Mock Mode)
 
+- **Evaluation Mode:** `deterministic_simulated_and_mock_embeddings`
 - **Total Labelled Frames:** `45` deterministic observations
 - **Coverage:**
   - Midnight intrusions at `Main Gate` (`00:01:00`, `02:15:00`, `04:10:00` including low-battery `15%`)
@@ -16,11 +16,11 @@
   - Daytime `Main Gate` loitering (`16:00:00` to `16:01:20` = `80s >= 60s` threshold)
   - Static evening frames (`motion_score < 0.05`)
 
-> **Important Provenance Note:** These metrics evaluate the deterministic pipeline, motion gating, mock-embedding entity registry, and deterministic alert engine on simulated observations. They are **not** live Azure OpenAI Vision predictions.
+> **Provenance Note:** Section 2 and Section 3a evaluate the deterministic pipeline, motion gating, mock-embedding entity registry, and deterministic alert engine on simulated observations. They are **not** real-world drone video accuracy metrics.
 
 ---
 
-## 2. Measured Accuracy & Motion-Gating Results
+## 2. Measured Accuracy & Motion-Gating Results (Simulated / Mock)
 
 | Metric | Measured Result |
 | :--- | :--- |
@@ -34,7 +34,9 @@
 
 ---
 
-## 3. Measured Performance & Live Azure Status
+## 3. Measured Performance
+
+### 3a. Local Pipeline, SQLite & API Latency (Simulated / Mock)
 
 | Measurement | Observed Value |
 | :--- | :--- |
@@ -44,4 +46,13 @@
 | **API Latency — `GET /api/dashboard/summary`** | `41.13 ms` |
 | **API Latency — `GET /api/frames`** | `30.69 ms` |
 | **API Latency — `GET /api/alerts`** | `25.56 ms` |
-| **Live Azure Vision / Embedding / LLM Latency & Token Usage** | **Unavailable** (no live Azure credentials configured) |
+
+### 3b. Live Azure OpenAI API Measurements (`scripts/test_azure_live.py`)
+
+| Capability | Deployment | Latency | Provenance / Output | Test Input Scope |
+| :--- | :--- | :--- | :--- | :--- |
+| **Vision** | `gpt-4.1-mini-1` | `3307.29 ms` | `state_source="visual_ai"`, `category="vehicle"`, `confidence=1.0` | Synthetic in-memory JPEG |
+| **Embeddings** | `text-embedding-3-small` | `1447.28 ms` | `embedding_source="azure_embedding"`, `1536` dimensions | Sample vehicle text description |
+| **AI Q&A** | `gpt-4.1-mini-1` | `2441.92 ms` | `answer_source="azure_llm"`, `4` evidence records | Simulated scenario (`scenario_2_midnight_loitering.json`) |
+
+- **Token Usage & Real-World Drone Stream Accuracy:** Not measured in this benchmark; real-world drone video stream precision/recall remains unvalidated.
