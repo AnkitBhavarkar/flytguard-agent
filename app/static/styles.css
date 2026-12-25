@@ -216,7 +216,7 @@ body {
 
 .telemetry-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(155px, 1fr));
   gap: 0.75rem;
   margin-bottom: 0.75rem;
 }
@@ -225,6 +225,14 @@ body {
   background: var(--surface-alt);
   border-radius: 8px;
   padding: 0.6rem 0.75rem;
+  min-width: 0;
+}
+
+.tel-item strong {
+  display: block;
+  font-size: clamp(0.84rem, 1.3vw, 0.98rem);
+  overflow-wrap: anywhere;
+  word-break: break-word;
 }
 
 .tel-label {
@@ -288,6 +296,31 @@ body {
   align-items: flex-start;
   gap: 0.75rem;
   flex-wrap: wrap;
+}
+
+.scenario-item .item-top {
+  flex-wrap: nowrap;
+  gap: 16px;
+}
+
+.scenario-item .item-top > div:first-child {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+
+.scenario-item .item-top > div:last-child {
+  flex-shrink: 0;
+}
+
+.scenario-item .btn {
+  white-space: nowrap;
+}
+
+@media (max-width: 480px) {
+  .scenario-item .item-top {
+    flex-wrap: wrap;
+  }
 }
 
 .item-meta {
