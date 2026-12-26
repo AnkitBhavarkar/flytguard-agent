@@ -562,6 +562,31 @@ async function refreshAll() {
 document.addEventListener("DOMContentLoaded", () => {
   document.getElementById("refresh-all-btn").addEventListener("click", refreshAll);
 
+  document.getElementById("reset-demo-btn").addEventListener("click", async () => {
+    if (!window.confirm("Reset all demo scenarios, frames, alerts, and baselines?")) {
+      return;
+    }
+    const btn = document.getElementById("reset-demo-btn");
+    btn.disabled = true;
+    btn.textContent = "Resetting...";
+    hideBanner();
+    try {
+      const res = await fetchJson("/api/demo/reset", { method: "POST" });
+      const qaBox = document.getElementById("qa-answer-box");
+      clearNode(qaBox);
+      qaBox.appendChild(
+        el("p", "empty-state", "Ask a question to inspect grounded patrol evidence.")
+      );
+      showBanner(res.message || "Demo data reset successfully.", "success");
+      await refreshAll();
+    } catch (err) {
+      showBanner(`Failed to reset demo data: ${err.message}`, "error");
+    } finally {
+      btn.disabled = false;
+      btn.textContent = "Reset Demo";
+    }
+  });
+
   document.getElementById("filter-alert-severity").addEventListener("change", loadAlerts);
   document.getElementById("filter-alert-status").addEventListener("change", loadAlerts);
 

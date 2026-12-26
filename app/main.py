@@ -37,6 +37,7 @@ from app.db import (
     list_scenarios_db,
     list_telemetry,
     query_frames,
+    reset_demo_data,
     upsert_patrol_baseline,
 )
 from app.models import (
@@ -483,6 +484,21 @@ def _create_app(
                 detail=f"Scenario '{scenario_id}' has not been processed or does not exist.",
             )
         return summary
+
+    @application.post("/api/demo/reset")
+    def reset_demo(request: Request) -> dict[str, Any]:
+        with request.app.state.processing_lock:
+            if request.app.state.active_scenarios:
+                raise HTTPException(
+                    status_code=status.HTTP_409_CONFLICT,
+                    detail="Cannot reset demo data while a scenario is actively processing.",
+                )
+        cleared = reset_demo_data(db_path=_db(request))
+        return {
+            "status": "ok",
+            "message": "Demo data reset successfully.",
+            "cleared": cleared,
+        }
 
     return application
 

@@ -214,6 +214,17 @@ body {
   border-color: var(--border);
 }
 
+.btn-danger-subtle {
+  background: var(--surface-alt);
+  color: #fca5a5;
+  border-color: rgba(239, 68, 68, 0.35);
+}
+
+.btn-danger-subtle:hover:not(:disabled) {
+  background: rgba(239, 68, 68, 0.14);
+  border-color: rgba(239, 68, 68, 0.6);
+}
+
 .telemetry-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(155px, 1fr));

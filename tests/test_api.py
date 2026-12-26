@@ -181,3 +181,42 @@ def test_baselines_and_invalid_inputs(client: TestClient) -> None:
     assert client.get("/api/alerts/ALT-MISSING/evidence").status_code == 404
     assert client.post("/api/alerts/ALT-MISSING/acknowledge").status_code == 404
     assert client.post("/api/alerts/ALT-MISSING/resolve").status_code == 404
+
+
+def test_demo_reset_clears_runtime_data_and_preserves_schema(
+    client: TestClient,
+) -> None:
+    """Verify POST /api/demo/reset clears runtime tables without dropping schema."""
+    client.post(
+        "/api/baselines",
+        json={
+            "zone": "Generator Yard",
+            "day_of_week": "ALL",
+            "hour_start": 0,
+            "hour_end": 23,
+            "allowed_categories": [],
+            "max_dwell_sec": 0,
+        },
+    )
+    client.post("/api/scenarios/scenario_2_midnight_loitering/process")
+    assert client.get("/api/dashboard/summary").json()["counts"]["total_frames"] == 2
+
+    reset_res = client.post("/api/demo/reset")
+    assert reset_res.status_code == 200
+    assert reset_res.json()["status"] == "ok"
+
+    counts = client.get("/api/dashboard/summary").json()["counts"]
+    assert counts == {
+        "total_frames": 0,
+        "total_entities": 0,
+        "open_alerts": 0,
+        "critical_alerts": 0,
+        "processed_scenarios": 0,
+    }
+    assert client.get("/api/baselines").json()["count"] == 0
+
+    # Verify scenarios can be re-processed cleanly after reset
+    reproc = client.post("/api/scenarios/scenario_2_midnight_loitering/process")
+    assert reproc.status_code == 200
+    assert reproc.json()["status"] == "processed"
+    assert reproc.json()["frames_indexed"] == 2

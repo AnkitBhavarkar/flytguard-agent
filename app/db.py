@@ -1076,6 +1076,39 @@ def upsert_patrol_baseline(
     }
 
 
+_DEMO_TABLES_DELETE_ORDER = (
+    "entity_observations",
+    "events_log",
+    "alerts",
+    "telemetry",
+    "frames",
+    "entities",
+    "scenarios",
+    "patrol_baseline",
+)
+
+
+def reset_demo_data(db_path: Path | str = DEFAULT_DB_PATH) -> dict[str, int]:
+    """Clear runtime demo tables inside a transaction without altering schema."""
+    init_db(db_path)
+    cleared: dict[str, int] = {}
+    with transaction(db_path) as conn:
+        for table in _DEMO_TABLES_DELETE_ORDER:
+            cur = conn.execute(f"DELETE FROM {table}")
+            cleared[table] = int(cur.rowcount)
+
+        seq_exists = conn.execute(
+            "SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = 'sqlite_sequence'"
+        ).fetchone()
+        if seq_exists:
+            placeholders = ",".join("?" for _ in _DEMO_TABLES_DELETE_ORDER)
+            conn.execute(
+                f"DELETE FROM sqlite_sequence WHERE name IN ({placeholders})",
+                _DEMO_TABLES_DELETE_ORDER,
+            )
+    return cleared
+
+
 def list_scenarios_db(db_path: Path | str = DEFAULT_DB_PATH) -> list[dict[str, Any]]:
     """List all scenarios persisted in SQLite."""
     init_db(db_path)
@@ -1280,3 +1313,36 @@ def insert_patrol_baseline(
         "max_dwell_sec": max_dwell_sec,
         "baseline_notes": baseline_notes,
     }
+
+
+_DEMO_TABLES_DELETE_ORDER = (
+    "entity_observations",
+    "events_log",
+    "alerts",
+    "telemetry",
+    "frames",
+    "entities",
+    "scenarios",
+    "patrol_baseline",
+)
+
+
+def reset_demo_data(db_path: Path | str = DEFAULT_DB_PATH) -> dict[str, int]:
+    """Clear runtime demo tables inside a transaction without altering schema."""
+    init_db(db_path)
+    cleared: dict[str, int] = {}
+    with transaction(db_path) as conn:
+        for table in _DEMO_TABLES_DELETE_ORDER:
+            cur = conn.execute(f"DELETE FROM {table}")
+            cleared[table] = int(cur.rowcount)
+
+        seq_exists = conn.execute(
+            "SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = 'sqlite_sequence'"
+        ).fetchone()
+        if seq_exists:
+            placeholders = ",".join("?" for _ in _DEMO_TABLES_DELETE_ORDER)
+            conn.execute(
+                f"DELETE FROM sqlite_sequence WHERE name IN ({placeholders})",
+                _DEMO_TABLES_DELETE_ORDER,
+            )
+    return cleared
